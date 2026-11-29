@@ -8,9 +8,10 @@ gallery.addEventListener('click', (event) => {
   if (!image || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
   event.preventDefault();
-  fullImage.src = link.href;
+  fullImage.src = link.dataset.preview ?? link.href;
   fullImage.alt = image.alt;
   dialog.showModal();
+  dialog.focus({ preventScroll: true });
 });
 
 dialog.addEventListener('click', (event) => {

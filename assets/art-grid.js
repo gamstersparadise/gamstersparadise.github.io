@@ -74,7 +74,14 @@ function draw(time) {
         tile = artwork[index].cloneNode(true);
         tile.className = 'studio-tile';
         tile.tabIndex = -1;
-        tile.firstElementChild.loading = 'eager';
+        const image = tile.firstElementChild;
+        if (image.srcset) {
+          const originalWidth = Number(image.getAttribute('width'));
+          image.style.setProperty('--image-width', `${originalWidth}px`);
+          image.style.setProperty('--image-ratio', originalWidth / Number(image.getAttribute('height')));
+        } else {
+          image.loading = 'eager';
+        }
         tile.style.setProperty('--tile-scale', placement.scale);
         tiles.set(key, tile);
         layer.append(tile);
@@ -189,7 +196,6 @@ viewport.addEventListener('keydown', (event) => {
 });
 
 viewport.hidden = false;
-document.querySelector('#studio-instructions').hidden = false;
 list.hidden = true;
 
 new ResizeObserver(([{ contentRect }]) => {

@@ -188,19 +188,6 @@ main:has(.studio-window:not([hidden])) { padding: 0; }
   overflow: hidden;
   clip-path: inset(50%);
 }
-.studio-instructions {
-  position: absolute;
-  z-index: 1;
-  inset: .75rem .75rem auto auto;
-  max-width: 45vw;
-  margin: 0;
-  padding: .45rem .65rem;
-  border-radius: .35rem;
-  background: var(--paper);
-  color: var(--muted);
-  font-size: .85rem;
-  pointer-events: none;
-}
 .studio-window {
   position: relative;
   height: 100dvh;
@@ -228,6 +215,11 @@ main:has(.studio-window:not([hidden])) { padding: 0; }
   max-height: calc(var(--tile-height) * var(--tile-scale) * 1.08);
   pointer-events: none;
 }
+.studio-tile img[srcset] {
+  width: min(var(--image-width), calc(var(--tile-height) * var(--tile-scale) * 1.08 * var(--image-ratio)));
+  height: auto;
+  aspect-ratio: var(--image-ratio);
+}
 @media (prefers-reduced-motion: no-preference) {
   .studio-tile img { transition: transform 180ms ease-out; }
   .studio-window.is-pressed .studio-tile img { transform: scale(.94); }
@@ -244,6 +236,7 @@ main:has(.studio-window:not([hidden])) { padding: 0; }
   background: transparent;
   overflow: visible;
 }
+.lightbox:focus { outline: none; }
 .lightbox::backdrop { background: #151812db; backdrop-filter: blur(8px); }
 .lightbox > img { display: block; max-width: 92vw; max-height: 87svh; object-fit: contain; }
 .lightbox button {
@@ -260,6 +253,7 @@ main:has(.studio-window:not([hidden])) { padding: 0; }
   height: 2.75rem;
   cursor: pointer;
 }
+.lightbox button:focus-visible { outline-color: var(--green); }
 
 .articles { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
 .articles li a {
