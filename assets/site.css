@@ -225,9 +225,19 @@ main:has(.studio-window:not([hidden])) { padding: 0; }
   .studio-window.is-pressed .studio-tile img { transform: scale(.94); }
 }
 .masonry { columns: 3 17rem; gap: 1rem; }
+.collection > .masonry { columns: 4 14rem; }
+@media (min-width: 1150px) {
+  .collection > .masonry { columns: 5; }
+}
 .masonry a { display: block; break-inside: avoid; margin: 0 0 1rem; }
 .masonry img { display: block; width: 100%; height: auto; border-radius: .65rem; transition: transform 180ms ease; }
 .masonry a:hover img { transform: scale(.985); }
+.photo-masonry.is-positioned { position: relative; display: grid; }
+.photo-masonry.is-positioned > a {
+  position: absolute;
+  width: var(--photo-width);
+  margin: 0;
+}
 .lightbox {
   max-width: 96vw;
   max-height: 94svh;
@@ -277,7 +287,7 @@ main:has(.studio-window:not([hidden])) { padding: 0; }
 .prose td, .prose th { border: 1px solid var(--line); padding: .35rem .6rem; }
 
 @media (max-width: 600px) {
-  .masonry { columns: 2; gap: .65rem; }
+  .masonry, .collection > .masonry { columns: 2; gap: .65rem; }
   .masonry a { margin-bottom: .65rem; }
 }
 @media (prefers-reduced-motion: reduce) {
