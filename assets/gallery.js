@@ -1,14 +1,15 @@
-const grid = document.querySelector('.masonry');
-const dialog = document.querySelector('.lightbox');
+const gallery = document.querySelector('[data-gallery]');
+const dialog = gallery.querySelector('.lightbox');
 const fullImage = dialog.querySelector('img');
 
-grid.addEventListener('click', (event) => {
+gallery.addEventListener('click', (event) => {
   const link = event.target.closest('a');
-  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const image = link?.querySelector('img');
+  if (!image || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
   event.preventDefault();
   fullImage.src = link.href;
-  fullImage.alt = link.querySelector('img').alt;
+  fullImage.alt = image.alt;
   dialog.showModal();
 });
 
