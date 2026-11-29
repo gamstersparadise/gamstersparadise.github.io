@@ -245,6 +245,7 @@ main:has(.studio-window:not([hidden])) { padding: 0; }
   border: 0;
   background: transparent;
   overflow: visible;
+  touch-action: pan-y pinch-zoom;
 }
 .lightbox:focus { outline: none; }
 .lightbox::backdrop { background: #151812db; backdrop-filter: blur(8px); }
