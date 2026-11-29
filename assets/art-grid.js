@@ -196,8 +196,8 @@ new ResizeObserver(([{ contentRect }]) => {
   ({ width, height } = contentRect);
   const tileWidth = Math.round(Math.min(264, Math.max(140, width * .31)));
   const tileHeight = Math.round(tileWidth * .88);
-  stepX = tileWidth + gap;
-  stepY = tileHeight + gap;
+  stepX = tileWidth * .84 + gap;
+  stepY = tileHeight * .93 + gap;
   layer.style.setProperty('--tile-width', `${tileWidth}px`);
   layer.style.setProperty('--tile-height', `${tileHeight}px`);
   scheduleDraw();
