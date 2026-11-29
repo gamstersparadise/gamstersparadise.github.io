@@ -9,9 +9,36 @@
 </head>
 <body class="inside">
   <main id="content">
-  <section class="collection studio">
+  <section class="collection studio" data-gallery>
     <h1 id="studio-title">Art studio</h1>
-    <p class="empty">No artwork yet.</p>
+    <p class="studio-instructions" id="studio-instructions" hidden>Drag or use arrow keys. Enter opens artwork.</p>
+    <div class="studio-window" role="region" aria-labelledby="studio-title" aria-describedby="studio-instructions" tabindex="0" hidden>
+      <div class="studio-tiles" aria-hidden="true"></div>
+    </div>
+    <div class="studio-list">
+      <div class="masonry"><a href="../art/test.01.jpg"><img src="../art/test.01.jpg" alt="Test.01" loading="lazy" decoding="async"></a><a href="../art/test.02.jpg"><img src="../art/test.02.jpg" alt="Test.02" loading="lazy" decoding="async"></a><a href="../art/test.03.jpg"><img src="../art/test.03.jpg" alt="Test.03" loading="lazy" decoding="async"></a><a href="../art/test.04.jpg"><img src="../art/test.04.jpg" alt="Test.04" loading="lazy" decoding="async"></a><a href="../art/test.05.jpg"><img src="../art/test.05.jpg" alt="Test.05" loading="lazy" decoding="async"></a><a href="../art/test.06.jpg"><img src="../art/test.06.jpg" alt="Test.06" loading="lazy" decoding="async"></a><a href="../art/test.07.jpg"><img src="../art/test.07.jpg" alt="Test.07" loading="lazy" decoding="async"></a><a href="../art/test.08.jpg"><img src="../art/test.08.jpg" alt="Test.08" loading="lazy" decoding="async"></a><a href="../art/test.09.jpg"><img src="../art/test.09.jpg" alt="Test.09" loading="lazy" decoding="async"></a><a href="../art/test.10.jpg"><img src="../art/test.10.jpg" alt="Test.10" loading="lazy" decoding="async"></a><a href="../art/test.11.jpg"><img src="../art/test.11.jpg" alt="Test.11" loading="lazy" decoding="async"></a><a href="../art/test.12.jpg"><img src="../art/test.12.jpg" alt="Test.12" loading="lazy" decoding="async"></a><a href="../art/test.13.jpg"><img src="../art/test.13.jpg" alt="Test.13" loading="lazy" decoding="async"></a><a href="../art/test.14.jpg"><img src="../art/test.14.jpg" alt="Test.14" loading="lazy" decoding="async"></a><a href="../art/test.15.jpg"><img src="../art/test.15.jpg" alt="Test.15" loading="lazy" decoding="async"></a><a href="../art/test.16.jpg"><img src="../art/test.16.jpg" alt="Test.16" loading="lazy" decoding="async"></a></div>
+    </div>
+    <dialog class="lightbox" aria-label="Artwork preview">
+      <form method="dialog"><button aria-label="Close artwork"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></form>
+      <img alt="">
+    </dialog>
+    <script type="module" src="../assets/art-grid.js"></script>
   </section></main>
   <div class="dock">
     <div class="blur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
